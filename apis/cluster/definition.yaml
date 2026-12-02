@@ -105,6 +105,7 @@ spec:
                       type: object
                       properties:
                         git:
+                          description: Git repository that the Flux GitOps operator syncs from.
                           type: object
                           properties:
                             interval:
@@ -126,6 +127,8 @@ spec:
                               pattern: ^(http|https|ssh)://.*$
                               type: string
                             path:
+                              description: Path within the Git repository that is synced to the
+                                cluster. Defaults to the repository root, "/".
                               type: string
                               default: "/"
                             ref:
@@ -162,6 +165,8 @@ spec:
               type: object
               properties:
                 subnetIds:
+                  description: IDs of the subnets of the Cluster network. The composition does
+                    not currently write this field, so it is empty unless set by another actor.
                   type: array
                   items:
                     type: string
