@@ -13,6 +13,16 @@ spec:
     - name: v1alpha1
       served: true
       referenceable: true
+      additionalPrinterColumns:
+        - name: ID
+          type: string
+          jsonPath: .spec.parameters.id
+        - name: REGION
+          type: string
+          jsonPath: .spec.parameters.region
+        - name: VERSION
+          type: string
+          jsonPath: .spec.parameters.version
       schema:
         openAPIV3Schema:
           type: object
