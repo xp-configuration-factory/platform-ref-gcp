@@ -174,6 +174,7 @@ func gkeParameters() *gcpv1alpha1.GKESpecParameters {
 		Nodes: &gcpv1alpha1.GKESpecParametersNodes{
 			Count:        ptr.To(1),
 			InstanceType: ptr.To("n1-standard-4"),
+			DiskSizeGb:   ptr.To(20),
 		},
 	}
 }
