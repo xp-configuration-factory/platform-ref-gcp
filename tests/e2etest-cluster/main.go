@@ -155,15 +155,18 @@ func main() {
 		Metadata:   &metav1.ObjectMeta{Name: ptr.To("platform-ref-gcp-cluster")},
 		Spec: &metav1alpha1.E2ETestSpec{
 			Crossplane: &metav1alpha1.E2ETestSpecCrossplane{
+				State: ptr.To(metav1alpha1.E2ETestSpecCrossplaneStateRunning),
 				AutoUpgrade: &metav1alpha1.E2ETestSpecCrossplaneAutoUpgrade{
 					Channel: ptr.To(metav1alpha1.E2ETestSpecCrossplaneAutoUpgradeChannelRapid),
 				},
 			},
-			DefaultConditions: &[]string{"Ready"},
-			Manifests:         &manifests,
-			ExtraResources:    &extraResources,
-			SkipDelete:        ptr.To(false),
-			TimeoutSeconds:    ptr.To(4500),
+			DefaultConditions:     &[]string{"Ready"},
+			Manifests:             &manifests,
+			ExtraResources:        &extraResources,
+			SkipDelete:            ptr.To(false),
+			TimeoutSeconds:        ptr.To(4500),
+			SetupTimeoutSeconds:   ptr.To(600),
+			CleanupTimeoutSeconds: ptr.To(600),
 		},
 	}
 
