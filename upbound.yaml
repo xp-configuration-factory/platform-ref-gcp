@@ -40,6 +40,14 @@ spec:
     package: xpkg.upbound.io/upbound/configuration-gitops-flux
     version: v2.0.0
   - apiVersion: pkg.crossplane.io/v1
+    kind: Provider
+    package: xpkg.upbound.io/upbound/provider-gcp-sql
+    version: v2
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Provider
+    package: xpkg.upbound.io/upbound/provider-gcp-servicenetworking
+    version: v2
+  - apiVersion: pkg.crossplane.io/v1
     kind: Function
     package: xpkg.upbound.io/crossplane-contrib/function-auto-ready
     version: '>=v0.2.1'
