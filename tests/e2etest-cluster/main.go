@@ -46,12 +46,17 @@ func main() {
 					Prometheus: &platformrefgcpv1alpha1.ClusterSpecParametersOperatorsPrometheus{Version: ptr.To("52.1.0")},
 				},
 				Gitops: &platformrefgcpv1alpha1.ClusterSpecParametersGitops{
+					// Sync a small public kustomization that sets its own namespace
+					// (every object renders in "dev", the overlay includes the
+					// Namespace). Syncing this repository's root never got a status
+					// from Flux in the test: the Kustomization stayed at observed
+					// generation -1 and the Flux release never became Ready.
 					Git: &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGit{
-						URL:      ptr.To("https://github.com/upbound/platform-ref-gcp/"),
-						Path:     ptr.To("/"),
+						URL:      ptr.To("https://github.com/stefanprodan/podinfo"),
+						Path:     ptr.To("./deploy/overlays/dev"),
 						Interval: ptr.To("5m0s"),
 						Timeout:  ptr.To("60s"),
-						Ref:      &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGitRef{Name: ptr.To("refs/heads/main")},
+						Ref:      &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGitRef{Name: ptr.To("refs/tags/6.7.1")},
 					},
 				},
 			},
