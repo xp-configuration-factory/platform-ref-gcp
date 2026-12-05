@@ -179,7 +179,7 @@ func TestRunFunctionContent(t *testing.T) {
 		"usage-gke-by-flux": usage("c-gke-by-flux", byController("gitops.platform.upbound.io/v1alpha1", "Flux")),
 		"usage-gke-by-oss":  usage("c-gke-by-oss", byController("observe.platform.upbound.io/v1alpha1", "Oss")),
 		"c-gke-by-labeled-release": usage("c-gke-by-labeled-release", map[string]any{
-			"apiVersion": "helm.crossplane.io/v1beta1", "kind": "Release",
+			"apiVersion": "helm.m.crossplane.io/v1beta1", "kind": "Release",
 			"resourceSelector": map[string]any{"matchLabels": map[string]any{"platform.upbound.io/deletion-ordering": "enabled"}},
 		}),
 	}
