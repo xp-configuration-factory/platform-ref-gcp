@@ -173,7 +173,7 @@ func byController(apiVersion, kind string) *protectionv1beta1.UsageSpecBy {
 
 func byLabeledRelease() *protectionv1beta1.UsageSpecBy {
 	return &protectionv1beta1.UsageSpecBy{
-		APIVersion: ptr.To("helm.crossplane.io/v1beta1"),
+		APIVersion: ptr.To("helm.m.crossplane.io/v1beta1"),
 		Kind:       ptr.To("Release"),
 		ResourceSelector: &protectionv1beta1.UsageSpecByResourceSelector{
 			MatchLabels: &map[string]string{"platform.upbound.io/deletion-ordering": "enabled"},

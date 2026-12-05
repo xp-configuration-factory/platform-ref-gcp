@@ -109,7 +109,7 @@ func main() {
 		byController("observe.platform.upbound.io/v1alpha1", "Oss"))
 	usageByRelease := usage("platform-ref-gcp-gke-by-labeled-release", "platform-ref-gcp-gke-by-labeled-release",
 		&protectionv1beta1.UsageSpecBy{
-			APIVersion: ptr.To("helm.crossplane.io/v1beta1"),
+			APIVersion: ptr.To("helm.m.crossplane.io/v1beta1"),
 			Kind:       ptr.To("Release"),
 			ResourceSelector: &protectionv1beta1.UsageSpecByResourceSelector{
 				MatchLabels: &map[string]string{"platform.upbound.io/deletion-ordering": "enabled"},
