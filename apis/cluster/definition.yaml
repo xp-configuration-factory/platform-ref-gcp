@@ -4,7 +4,6 @@ metadata:
   name: clusters.gcp.platformref.upbound.io
 spec:
   scope: Namespaced
-  defaultCompositeDeletePolicy: Foreground
   group: gcp.platformref.upbound.io
   names:
     kind: Cluster
