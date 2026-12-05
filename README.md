@@ -103,7 +103,9 @@ See [up docs](https://docs.upbound.io/cli/) for more install options.
 
 To install `crossplane` CLI follow https://docs.crossplane.io/latest/cli/#installing-the-cli
 
-For installing the platform we need a running Crossplane control plane. We are
+For installing the platform we need a running Crossplane control plane that
+runs Crossplane v2 or later; the platform's APIs are namespaced and don't work
+on Crossplane v1. We are
 using [Universal Crossplane (UXP)
 ](https://github.com/upbound/universal-crossplane). Ensure that your kubectl
 context is pointing to the correct Kubernetes cluster or for example create a
@@ -214,8 +216,10 @@ See [provider-gcp docs](https://marketplace.upbound.io/providers/upbound/provide
 platform!
 
 Application developers can now use the platform to request resources which than
-will provisioned in GCP. This would usually done by bundling a claim as part of
-the application code. In our example here we simply create the claims directly:
+will provisioned in GCP. The platform's APIs are namespaced composite resources
+(XRs), and developers create them directly in their namespace. This would usually done by bundling them as part of
+the application code. In our example here we simply create the XRs directly in
+the `default` namespace:
 
 Create a custom defined cluster:
 ```console
@@ -227,7 +231,7 @@ Create a custom defined database:
 kubectl apply -f https://raw.githubusercontent.com/upbound/platform-ref-gcp/main/examples/mysql-claim.yaml
 ```
 
-**NOTE**: The database abstraction relies on the cluster claim to be ready - it
+**NOTE**: The database abstraction relies on the cluster XR to be ready - it
 uses the same network to have connectivity with the GKE cluster.
 
 Now deploy the sample application:
@@ -239,18 +243,19 @@ kubectl apply -f examples/app-claim.yaml
 **NOTE**: application has a strong dependency on mysql type of the database
 
 
-You can verify status by inspecting the claims, composites and managed
-resources:
+You can verify status by inspecting the XRs, which live in the `default`
+namespace, and the managed resources, which are namespaced as well:
 
 ```console
-kubectl get claim,composite,managed
+kubectl get clusters.gcp.platformref.upbound.io,sqlinstances.gcp.platform.upbound.io,apps.platform.upbound.io -n default
+kubectl get managed -A
 ```
 
-To get nice representation of the Claim deployment status you can use
+To get nice representation of the Cluster deployment status you can use
 [crossplane beta trace](https://docs.crossplane.io/latest/cli/command-reference/#beta-trace) command
 
 ```console
-crossplane beta trace cluster.gcp.platformref.upbound.io/platform-ref-gcp
+crossplane beta trace cluster.gcp.platformref.upbound.io platform-ref-gcp -n default
 ```
 
 
@@ -264,7 +269,7 @@ gcloud projects add-iam-policy-binding HOST_PROJECT_NAME \
 This recommendation is an excerpt from [the official GCP
 documentation](https://cloud.google.com/sql/docs/postgres/configure-private-services-access)
 
-To delete the provisioned resources, you would simply delete the claims again:
+To delete the provisioned resources, you would simply delete the XRs again:
 
 ```console
 kubectl delete -f https://raw.githubusercontent.com/upbound/platform-ref-gcp/main/examples/cluster-claim.yaml,https://raw.githubusercontent.com/upbound/platform-ref-gcp/main/examples/mysql-claim.yaml,https://raw.githubusercontent.com/upbound/platform-ref-gcp/main/examples/app-claim.yaml
