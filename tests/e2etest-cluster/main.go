@@ -160,7 +160,8 @@ func main() {
 		Metadata:   &metav1.ObjectMeta{Name: ptr.To("platform-ref-gcp-cluster")},
 		Spec: &metav1alpha1.E2ETestSpec{
 			Crossplane: &metav1alpha1.E2ETestSpecCrossplane{
-				State: ptr.To(metav1alpha1.E2ETestSpecCrossplaneStateRunning),
+				Version: ptr.To("2.1.3-up.2"),
+				State:   ptr.To(metav1alpha1.E2ETestSpecCrossplaneStateRunning),
 				AutoUpgrade: &metav1alpha1.E2ETestSpecCrossplaneAutoUpgrade{
 					Channel: ptr.To(metav1alpha1.E2ETestSpecCrossplaneAutoUpgradeChannelRapid),
 				},
