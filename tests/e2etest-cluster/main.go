@@ -46,17 +46,16 @@ func main() {
 					Prometheus: &platformrefgcpv1alpha1.ClusterSpecParametersOperatorsPrometheus{Version: ptr.To("52.1.0")},
 				},
 				Gitops: &platformrefgcpv1alpha1.ClusterSpecParametersGitops{
-					// Sync a small public kustomization that sets its own namespace
-					// (every object renders in "dev", the overlay includes the
-					// Namespace). Syncing this repository's root never got a status
-					// from Flux in the test: the Kustomization stayed at observed
-					// generation -1 and the Flux release never became Ready.
+					// Plain Kubernetes objects only: syncing this repository's root would
+					// apply Crossplane resources to a cluster without Crossplane, so the
+					// Kustomization never becomes Ready (and the Flux release never
+					// finishes installing with provider-helm's Helm v4 wait).
 					Git: &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGit{
-						URL:      ptr.To("https://github.com/stefanprodan/podinfo"),
-						Path:     ptr.To("./deploy/overlays/dev"),
+						URL:      ptr.To("https://github.com/upbound/configuration-gitops-flux"),
+						Path:     ptr.To("./tests/fixtures/flux-sync"),
 						Interval: ptr.To("5m0s"),
 						Timeout:  ptr.To("60s"),
-						Ref:      &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGitRef{Name: ptr.To("refs/tags/6.7.1")},
+						Ref:      &platformrefgcpv1alpha1.ClusterSpecParametersGitopsGitRef{Name: ptr.To("refs/heads/main")},
 					},
 				},
 			},

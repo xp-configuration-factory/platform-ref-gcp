@@ -18,19 +18,19 @@ spec:
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-gcp-network
-    version: v2.0.0
+    version: v3.0.0
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-gcp-gke
-    version: v2.0.4
+    version: v3.0.2
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-gcp-database
-    version: v2.1.0
+    version: v3.0.1
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-app
-    version: v2.1.0
+    version: v2.2.1
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-observability-oss
@@ -38,15 +38,7 @@ spec:
   - apiVersion: pkg.crossplane.io/v1
     kind: Configuration
     package: xpkg.upbound.io/upbound/configuration-gitops-flux
-    version: v2.0.0
-  - apiVersion: pkg.crossplane.io/v1
-    kind: Provider
-    package: xpkg.upbound.io/upbound/provider-gcp-sql
-    version: v2
-  - apiVersion: pkg.crossplane.io/v1
-    kind: Provider
-    package: xpkg.upbound.io/upbound/provider-gcp-servicenetworking
-    version: v2
+    version: v2.0.3
   - apiVersion: pkg.crossplane.io/v1
     kind: Function
     package: xpkg.upbound.io/crossplane-contrib/function-auto-ready
