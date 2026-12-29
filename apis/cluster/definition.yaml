@@ -60,10 +60,12 @@ spec:
                       properties:
                         count:
                           type: integer
-                          description: Desired node count, from 1 to 100.
+                          description: Number of nodes per zone. The node pool is regional, so the
+                            cluster has this many nodes in each of its zones; a count of 1 across
+                            three zones is three nodes.
                         instanceType:
                           type: string
-                          description: instance types associated with the Node Group.
+                          description: GCP machine type of the nodes, such as n1-standard-4.
                           default: n1-standard-4
                       required:
                         - count
